@@ -1,0 +1,15 @@
+[project]
+name = "ctrf-report-check"
+version = "0.1.0"
+description = "Check one saved CTRF JSON test report for shape, counts, and timing."
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+keywords = ["ctrf", "json", "test-report", "cli", "offline"]
+
+[project.scripts]
+ctrf-report-check = "ctrf_report_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/ctrf-report-check"
+Issues = "https://github.com/bde-labs/ctrf-report-check/issues"

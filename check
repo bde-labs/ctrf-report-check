@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t .
+[ "$(python3 -B -m ctrf_report_check samples/clean.json)" = 'ok' ]
+status=0
+result=$(python3 -B -m ctrf_report_check samples/bad-report-format.json) || status=$?
+[ "$status" -eq 1 ]
+[ "$result" = 'fail: bad-report-format' ]
+status=0
+result=$(python3 -B -m ctrf_report_check samples/missing.json) || status=$?
+[ "$status" -eq 2 ]
+[ "$result" = 'fail: unreadable' ]
+if find . \( -type d -name __pycache__ -o -type f -name '*.pyc' \) -print | grep -q .; then
+    printf '%s\n' 'Python bytecode remains' >&2
+    exit 1
+fi
