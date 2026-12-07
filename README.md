@@ -1,3 +1,5 @@
+# ctrf-report-check
+
 A CTRF file is one JSON test report, and this tool checks that saved file without running the tests.
 
 ![Checks](https://github.com/bde-labs/ctrf-report-check/actions/workflows/checks.yml/badge.svg)
