@@ -16,6 +16,7 @@ ctrf-report-check = "ctrf_report_check.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/bde-labs/ctrf-report-check"
+Repository = "https://github.com/bde-labs/ctrf-report-check"
 Issues = "https://github.com/bde-labs/ctrf-report-check/issues"
 
 [tool.setuptools.packages.find]
